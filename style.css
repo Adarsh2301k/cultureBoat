@@ -23,7 +23,7 @@ a{color:inherit;text-decoration:none}
 .intro-image-trail{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
 .intro-trail-card{position:absolute;left:0;top:0;width:clamp(125px,12vw,175px);aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(248,247,243,.72);border-radius:8px;box-shadow:0 14px 36px rgba(0,0,0,.32);opacity:0;pointer-events:none;will-change:transform,opacity;transition:opacity .28s ease,transform .28s ease-out}
 .intro-trail-card img{display:block;width:100%;height:100%;object-fit:cover}
-@media(max-width:768px){.intro-image-trail{display:none}}
+@media(max-width:768px){.intro-trail-card{width:clamp(88px,28vw,120px);border-radius:6px}}
 .intro-copy{position:relative;z-index:1;max-width:1200px}.intro-meta{margin-bottom:28px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.22em;color:#bdc9d0;margin:0}
 .intro h1,.after-section h2,.contact h2{font:900 clamp(76px,12vw,190px)/.82 "Barlow Condensed",Impact,sans-serif;letter-spacing:-.035em;margin:0}
 .intro h1 span{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.86)}
@@ -67,12 +67,20 @@ a{color:inherit;text-decoration:none}
  .after-section{padding:100px 8vw}.after-section h2{font-size:clamp(58px,12vw,95px)}
  .contact{padding:90px 8vw 25px;min-height:500px}.contact h2{font-size:clamp(78px,16vw,120px)}
  .site-footer{min-height:130px;padding:25px 7vw 18px;grid-template-columns:1fr auto;gap:18px} .footer-brand{font-size:22px}.footer-links{grid-column:1/-1;grid-row:2;gap:18px;flex-wrap:wrap} .footer-links a,.footer-email{font-size:8px}.footer-email{padding:10px 13px}.footer-bottom{grid-row:3;flex-wrap:wrap;gap:12px;padding-top:12px}.footer-socials{gap:12px;flex-wrap:wrap}.footer-socials a,.footer-copyright{font-size:7px}.footer-socials a{letter-spacing:.08em}
- .mobile-menu{position:fixed;z-index:50;inset:0;background:#172c3b;padding:25px 8vw 30px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s,transform .4s,visibility .35s}
+ .mobile-menu{position:fixed;z-index:50;inset:0;background:#172c3b;padding:25px 8vw 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto auto 1fr auto auto;column-gap:clamp(24px,8vw,80px);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s,transform .4s,visibility .35s}
  .mobile-menu.is-open{opacity:1;visibility:visible;transform:translateY(0)}
- .mobile-menu-top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.16em;font-weight:700;margin-bottom:30px}
+ .mobile-menu-top{grid-column:1/-1;grid-row:1;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.16em;font-weight:700}
  .mobile-menu-top button{background:none;border:0;color:white;font:inherit}
- .mobile-menu>a{font:900 clamp(56px,14vw,86px)/.95 "Barlow Condensed",Impact,sans-serif;padding:12px 0;border-bottom:1px solid #ffffff2e}
- .mobile-menu>a i{float:right;font:600 10px "DM Sans",sans-serif;color:#aebbc3;margin-top:12px}
- .mobile-menu small{margin-top:auto;font-size:9px;letter-spacing:.18em;color:#aebbc3}
+ .mobile-menu>a{font:700 clamp(36px,8vw,58px)/1.05 "Barlow Condensed",Impact,sans-serif;letter-spacing:.04em;padding:3px 0;align-self:start}
+ .mobile-menu>a:nth-of-type(1){grid-column:1;grid-row:3}
+ .mobile-menu>a:nth-of-type(2){grid-column:1;grid-row:4}
+ .mobile-menu>a:nth-of-type(3){grid-column:1;grid-row:5}
+ .mobile-menu>a:nth-of-type(4){grid-column:2;grid-row:3}
+ .mobile-menu>a:nth-of-type(5){grid-column:2;grid-row:4}
+ .mobile-menu>a i{display:none}
+ .mobile-menu small{grid-column:1/-1;grid-row:7;align-self:end;font-size:9px;letter-spacing:.18em;color:#aebbc3}
+ .mobile-menu-socials{grid-column:1/-1;grid-row:8;display:flex;justify-content:center;gap:clamp(16px,3vw,34px);align-self:end;flex-wrap:wrap}
+ .mobile-menu-socials a{font-size:8px;font-weight:700;letter-spacing:.14em;color:#c5d0d6}
+ .mobile-menu-socials a span{margin-left:3px;color:#9eafb9}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}

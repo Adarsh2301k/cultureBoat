@@ -32,7 +32,7 @@ if(customCursor&&customCursorMedia.matches&&!cursorMotionPreference.matches){
 
 const intro=document.querySelector(".intro");
 const introMotionPreference=window.matchMedia("(prefers-reduced-motion: reduce)");
-if(intro&&window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+if(intro){
   const introTrail=intro.querySelector(".intro-image-trail");
   const trailImages=Array.from(document.querySelectorAll(".image-column .moving-image img")).slice(0,12).map(image=>image.currentSrc||image.src).filter(Boolean);
   let activeTrailCards=[];
@@ -42,11 +42,12 @@ if(intro&&window.matchMedia("(hover: hover) and (pointer: fine)").matches){
   let trailZIndex=20;
   if(introTrail&&trailImages.length){
     intro.addEventListener("pointermove",event=>{
-      if(event.pointerType==="touch"||introMotionPreference.matches)return;
+      if(introMotionPreference.matches)return;
       const bounds=intro.getBoundingClientRect();
       const relativeX=event.clientX-bounds.left;
       const relativeY=event.clientY-bounds.top;
-      if(lastTrailX!==null&&Math.hypot(relativeX-lastTrailX,relativeY-lastTrailY)<68)return;
+      const minimumDistance=event.pointerType==="touch"?38:68;
+      if(lastTrailX!==null&&Math.hypot(relativeX-lastTrailX,relativeY-lastTrailY)<minimumDistance)return;
       lastTrailX=relativeX;
       lastTrailY=relativeY;
       trailImageIndex=(trailImageIndex+1)%trailImages.length;
